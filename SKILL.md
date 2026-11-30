@@ -1,6 +1,6 @@
 ---
 name: google-flights-id
-description: Cari tiket pesawat dari/ke Indonesia lewat Google Flights (harga Rupiah, maskapai lokal, trik transit hemat). Use when the user asks to search flights, airfare, or schedules, especially from Indonesia or in Bahasa Indonesia. Triggers include "cari tiket pesawat", "tiket murah", "harga tiket", "penerbangan dari X ke Y", "tiket PP", "sekali jalan", "pulang pergi", "mudik", "umroh", "pantau harga", "kabari kalau harga turun", "search flights", "cheapest flight", "flights from X to Y".
+description: Cari tiket pesawat dari/ke Indonesia lewat Google Flights (harga Rupiah, maskapai lokal, trik transit hemat). Use when the user asks to search flights, airfare, or schedules, especially from Indonesia or in Bahasa Indonesia. Triggers include "cari tiket pesawat", "tiket murah", "harga tiket", "penerbangan dari X ke Y", "tiket PP", "sekali jalan", "pulang pergi", "mudik", "umroh", "pantau harga", "kabari kalau harga turun", "search flights", "cheapest flight", "flights from X to Y". Also a travel planner for trips from Indonesia (itinerary, budget Rupiah, visa WNI, packing): "rencanain trip", "bikin itinerary", "liburan ke X", "budget ke X", "perlu visa?", "plan a trip".
 allowed-tools: Bash(agent-browser:*)
 ---
 
@@ -252,6 +252,10 @@ Pantau harga tiket: {ORIG}→{DEST}, {DEPART}[ s/d {RETURN}], {PAX}, {CABIN}.
 ```
 
 After creating it, tell the user: the schedule, where the state file lives, that runs need the app/computer to be on (a missed run happens at the next launch), and how to stop it.
+
+## 8. Travel Planner
+
+When the user asks to plan a trip (itinerary, budget, visa, packing, "rencanain", "liburan ke X"), follow [references/travel-planning.md](references/travel-planning.md). Flights inside the plan use sections 2–7 of this file: Date grid for flexible dates, booking-page price + bagasi for the chosen flight, and offer a price watch.
 
 ## Fallback: Interactive Form
 
