@@ -199,6 +199,14 @@ Rules:
 
 When the user picks a flight, click its result link, wait ~5s, and read the booking panel ("Booking options"). Providers seen on `gl=ID`: the airline itself, Traveloka, Agoda, Trip.com, Teaflight, and more behind "more booking options".
 
+Round trip: clicking the outbound opens the return list; click a return to reach the booking page. The price can move between steps (tested: Rp 4.799.255 in the list, Rp 5.090.557 on the booking page), so quote the booking-page price. The itinerary can also vanish ("no longer available"): say so and offer the next option.
+
+**Bagasi & fasilitas** (when the user asks what a fare includes, or before giving links): on the booking page, read the text between "Selected flights" and "Booking options", after clicking every `button[aria-expanded=false]` whose aria-label mentions "flight details". It has:
+- Bag lines, e.g. `1 free carry-on` / `1st checked bag available for a fee` / `Bag fee info isn't available when booking with <OTA>`
+- Per leg: aircraft + flight number, legroom (`Below average legroom (28 in)`), `Often delayed by 30+ min`, `Overnight`, layover length
+
+Google gives no weights or fee amounts. Add them from the airline's own bundle names, flagged as "cek ulang di situs maskapai": Scoot Fly = cabin 10 kg, no checked bag (FlyBag/FlyBagEat add ~20 kg); AirAsia Low Fare = cabin 7 kg, no checked bag (Value Pack adds 20 kg + meal + seat). On LCCs, meals, seat choice and changes are also extra. Full-service carriers (Garuda, Singapore Airlines, XiamenAir, Hainan, THAI) usually include checked bags and meals; check the bag line anyway.
+
 ```
 📋 Opsi booking — Lion Air CGK→DPS 17.40
 
