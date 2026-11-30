@@ -35,5 +35,6 @@ git clone https://github.com/chandrunk/flight-search-id ~/.claude/skills/google-
 - Nama kota → kode bandara (Jogja→YIA, Labuan Bajo→LBJ, Bandung→KJT/BDO, ...)
 - Jam lokal WIB/WITA/WIT, nama maskapai dirapikan
 - Cek tiket terpisah via KUL/SIN/CGK dari kota kecil, lengkap dengan peringatan risikonya
+- Cari tanggal termurah kalau jadwal fleksibel (Date grid + verifikasi ulang)
 - Histori harga 60 hari + penilaian murah/wajar/mahal dari Google
 - Pantau harga harian (opsional), kabari hanya kalau turun ≥5%

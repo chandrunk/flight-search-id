@@ -127,6 +127,19 @@ Not every route has a history: popular routes do, thinner ones (tested PDG→KUL
 
 From the history, compute: lowest and highest of the last 60 days, today vs. lowest (% above), and the trend over the last 14 days (naik / turun / stabil, ±5%). The booking panel of a single flight shows the same insight block, so a second read there is not needed.
 
+### Tanggal fleksibel (cari tanggal termurah)
+
+Use when the user has no fixed dates ("tanggal bebas", "fleksibel", "kapan yang paling murah").
+
+1. Default trip length ~7 days for PP unless the user says otherwise; say the assumption in the reply.
+2. Search one anchor date pair in the target month (URL as usual), then open the **Date grid**: a 7×7 matrix, departure columns × return rows, readable as text:
+   ```bash
+   agent-browser --session flights eval "(async()=>{[...document.querySelectorAll('button')].find(e=>/date grid/i.test(e.innerText||e.getAttribute('aria-label')))?.click();for(let k=0;k<20&&!document.querySelector('[role=dialog]');k++)await new Promise(r=>setTimeout(r,500));await new Promise(r=>setTimeout(r,1500));return document.querySelector('[role=dialog]')?.innerText})()"
+   ```
+   Shift the anchor ±7 days and repeat to cover more weeks. Don't use the "Price graph": its bars are unlabelled SVG and synthetic hovers/clicks close the dialog.
+3. Pick the 3–5 cheapest cells and **verify each with a real search**. Grid prices can be stale: tested Jakarta→KMG, the grid said 20→29 Jan Rp 4.352.322, the real search's cheapest was Rp 6.087.500.
+4. Report the verified pairs, cheapest first, and skip ones with silly layovers (>12h or overnight) unless the saving is big; mention them separately. Note holidays nearby (Imlek, Nataru, Lebaran) and which months you didn't check.
+
 ## 4. Split-Ticket Check (hemat lewat hub)
 
 Google only sells itineraries that airlines publish together. From smaller Indonesian cities to abroad, the result list is often thin and expensive, while two separate LCC tickets via a hub cost much less.
