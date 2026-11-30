@@ -15,6 +15,7 @@ Fork dari [skillhq/flight-search](https://github.com/skillhq/flight-search) (MIT
 
 - `SKILL.md`: cari tiket (Google Flights), histori harga, tanggal fleksibel, split ticket, bagasi, pantau harga
 - `references/travel-planning.md`: travel planner (itinerary, hotel & Airbnb, kereta China, rute, budget, keluarga/rombongan, visa WNI, timeline booking)
+- `scripts/airbnb_search.py`: cari Airbnb dalam Rupiah (tanpa install, tanpa login), port dari [Olafs-World/airbnb-search](https://github.com/Olafs-World/airbnb-search) (MIT)
 - `references/packing-list.md`: packing list per iklim & aktivitas (termasuk umroh)
 - `references/interaction-patterns.md`: cara isi form Google Flights manual
 

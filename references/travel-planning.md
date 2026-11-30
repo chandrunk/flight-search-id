@@ -153,17 +153,22 @@ For more than ~6 places, compute instead of eyeballing: a few lines of Python wi
 
 ### 4b-2. Airbnb (rumah/apartemen)
 
-Offer Airbnb alongside hotels when the user asks, for groups (≥ 4 orang), families, or stays ≥ 4 nights; check `profil.md` (the user may prefer Airbnb for group trips). Browser only: open airbnb.com like Google Flights; no CLI or package to install. Not yet field-tested.
+Show Airbnb next to hotels whenever the user asks, and by default when `profil.md` says they like Airbnb (for any group size, solo and couples included). Without a stated preference, suggest it for groups/families or stays ≥ 4 nights.
 
 - **Not in China:** Airbnb stopped domestic listings in mainland China (2022). There, use Trip.com apartments/homestays ("民宿") or Tujia; Hong Kong/Macau/Taiwan still have Airbnb.
-- URL (fill what's known; `currency=IDR` for Rupiah):
-  `https://www.airbnb.com/s/{area}--{city}/homes?checkin={YYYY-MM-DD}&checkout={YYYY-MM-DD}&adults={N}&children={N}&infants={N}&min_bedrooms={N}&currency=IDR&room_types%5B%5D=Entire%20home%2Fapt`
-  Add `&price_max={per night}` for a budget cap. Dates are required for real prices.
-- Bedrooms for a group: ±2 orang per kamar tidur; also check beds (not sofa bed for adults) and bathrooms (≥ 1 per 4 orang).
-- Read each listing card: name/type, rating + review count, "Guest favorite"/Superhost, price and whether it says **per malam or total** (Airbnb can show either). Open the top picks and read the price breakdown: nightly × nights, cleaning fee, Airbnb service fee, taxes → report the **total** and **per orang per malam**.
+- **Search with the script** (stdlib Python, no install, no login; tested Nov 2026):
+  ```bash
+  python3 scripts/airbnb_search.py "Ubud, Bali, Indonesia" -i 2027-01-05 -o 2027-01-08 --adults 4 --min-bedrooms 2 --entire --pages 2 --json
+  ```
+  Options: `--children`, `--infants`, `--min-price`/`--max-price` (per night, Rupiah), `--currency`, `--pages` (~18 listings per page). Run it from the skill folder (`~/.claude/skills/google-flights-id`). Dates are required for real prices. Area queries work best as "area, city, country".
+  JSON per listing: `name`, `title` (type + area), `info` (bedrooms/beds/baths), `rating`, `reviews`, `is_new`, `badges` (Guest favorite / Superhost), `price` + `price_note` ("for 4 nights" = **total stay incl. cleaning & service fee, before taxes**), `original_price` (discount), `perks` (Free cancellation, Pay Rp 0 today), `lat`/`lng`, `url`. Also `search_url` to give the user.
+  Script fails (blocked, Airbnb changed the page): open `search_url` in the browser and read the cards instead.
+- Use `lat`/`lng` against the day groups from section 4a: prefer listings near the centre of the route.
+- Bedrooms for a group: ±2 orang per kamar tidur; also check beds (not sofa bed for adults) and bathrooms (≥ 1 per 4 orang). Solo/couple: a private room or studio is fine; don't force `--entire`.
+- Report the **total** and **per orang per malam** (total ÷ people ÷ nights). For the final pick, open the listing page for taxes and the full breakdown.
 - Filter: rating ≥ 4,8 with ≥ 20 reviews (or ≥ 4,6 with many reviews), whole place, matches the route area (section 4a), free/flexible cancellation if the trip may change.
 - From the listing page note: self check-in or meet host, check-in/out times, house rules (pesta, tamu, hewan), dapur, mesin cuci, parkir, AC/pemanas, lift (barang & lansia), lantai berapa.
-- Compare honestly with hotels: Airbnb wins for 4+ people, kitchen, long stays; hotels win for 1–2 nights, late arrivals (02.00 like Scoot to KMG!), daily cleaning, and flexible check-in.
+- Compare honestly with hotels (the user decides): Airbnb usually wins for 4+ people, kitchen, long stays, local feel; hotels can win for 1–2 nights, late arrivals (02.00 like Scoot to KMG; check whether the Airbnb has self check-in), daily cleaning, and flexible check-in.
 
 Safety (always mention once): pay and chat only inside Airbnb; never transfer to a host's bank/WhatsApp; a listing that asks to move off-platform is a scam sign. New listings with 0 reviews = higher risk.
 
