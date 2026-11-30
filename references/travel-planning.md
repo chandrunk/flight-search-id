@@ -155,7 +155,9 @@ For more than ~6 places, compute instead of eyeballing: a few lines of Python wi
 
 Show Airbnb next to hotels whenever the user asks, and by default when `profil.md` says they like Airbnb (for any group size, solo and couples included). Without a stated preference, suggest it for groups/families or stays ≥ 4 nights.
 
-- **Not in China:** Airbnb stopped domestic listings in mainland China (2022). There, use Trip.com apartments/homestays ("民宿") or Tujia; Hong Kong/Macau/Taiwan still have Airbnb.
+- **Not in China:** Airbnb stopped domestic listings in mainland China (2022; confirmed Nov 2026: 0 results for Kunming, Dali, Lijiang). Hong Kong/Macau/Taiwan still have Airbnb. In mainland China use Trip.com whole homes (tested Nov 2026):
+  `https://www.trip.com/hotels/list?cityId={ID}&provinceId={P}&countryId=1&checkin={YYYY-MM-DD}&checkout={YYYY-MM-DD}&crn=1&adult={N}&listFilters=29~1*29*1~6*2,17~1*17*1,75~TAG_507*75*507,75~TAG_506*75*506,75~TAG_513*75*513,75~TAG_503*75*503,75~TAG_514*75*514,75~TAG_509*75*509,75~TAG_510*75*510,66~3*66*3,80~0~1*80*0&curr=IDR&locale=en-US`
+  The filters = "Homes & apts" (villa, inn, apartment, guest house, vacation home, homestay) + 3+ bedrooms (`66~3`; use `66~2` for 2). **`crn=1`** (one unit): with `crn=3` prices are for 3 whole units. City IDs: Kunming 34, Dali 36, Lijiang 37 (Yunnan provinceId 25); for others type the city in the search box, pick the suggestion, and read `cityId` from the URL. Card text: name, area ("Near …"), score/10 + reviews, `Entire unit/villa … N bedrooms M beds`, `Total price: IDR …` (multi-night) or `Total (incl. taxes & fees): IDR …` (1 night), cancellation. Chinese "entire unit" can be a suite inside a guesthouse: check photos/description before recommending, and whether beds are doubles (3 bedrooms 3 beds = 3 double beds for 6 people).
 - **Search with the script** (stdlib Python, no install, no login; tested Nov 2026):
   ```bash
   python3 scripts/airbnb_search.py "Ubud, Bali, Indonesia" -i 2027-01-05 -o 2027-01-08 --adults 4 --min-bedrooms 2 --entire --pages 2 --json
