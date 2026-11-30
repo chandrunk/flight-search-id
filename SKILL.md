@@ -134,8 +134,10 @@ Use when the user has no fixed dates ("tanggal bebas", "fleksibel", "kapan yang 
 1. Default trip length ~7 days for PP unless the user says otherwise; say the assumption in the reply.
 2. Search one anchor date pair in the target month (URL as usual), then open the **Date grid**: a 7×7 matrix, departure columns × return rows, readable as text:
    ```bash
-   agent-browser --session flights eval "(async()=>{[...document.querySelectorAll('button')].find(e=>/date grid/i.test(e.innerText||e.getAttribute('aria-label')))?.click();for(let k=0;k<20&&!document.querySelector('[role=dialog]');k++)await new Promise(r=>setTimeout(r,500));await new Promise(r=>setTimeout(r,1500));return document.querySelector('[role=dialog]')?.innerText})()"
+   agent-browser --session flights eval "(async()=>{[...document.querySelectorAll('button')].find(e=>/date grid/i.test(e.innerText||e.getAttribute('aria-label')))?.click();const d=()=>[...document.querySelectorAll('[role=dialog]')].find(e=>/Price graph/.test(e.innerText)&&/IDR/.test(e.innerText));for(let k=0;k<30&&!d();k++)await new Promise(r=>setTimeout(r,500));await new Promise(r=>setTimeout(r,1500));return d()?.innerText})()"
    ```
+   The page holds several hidden `[role=dialog]`s (passengers, calendar), so pick the one with "Price graph". Its text lists 7 departure dates, 7 return dates, then 49 `IDR` prices row by row (row = return date, column = departure).
+   Google sells only ~330 days ahead; later dates show "Requested flight date is too far in the future".
    Shift the anchor ±7 days and repeat to cover more weeks. Don't use the "Price graph": its bars are unlabelled SVG and synthetic hovers/clicks close the dialog.
 3. Pick the 3–5 cheapest cells and **verify each with a real search**. Grid prices can be stale: tested Jakarta→KMG, the grid said 20→29 Jan Rp 4.352.322, the real search's cheapest was Rp 6.087.500.
 4. Report the verified pairs, cheapest first, and skip ones with silly layovers (>12h or overnight) unless the saving is big; mention them separately. Note holidays nearby (Imlek, Nataru, Lebaran) and which months you didn't check.
