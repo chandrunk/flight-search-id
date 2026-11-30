@@ -1,19 +1,19 @@
 ---
 name: google-flights-id
-description: Cari tiket pesawat dari/ke Indonesia lewat Google Flights (harga Rupiah, maskapai lokal, trik transit hemat). Use when the user asks to search flights, airfare, or schedules, especially from Indonesia or in Bahasa Indonesia. Triggers include "cari tiket pesawat", "tiket murah", "harga tiket", "penerbangan dari X ke Y", "tiket PP", "sekali jalan", "pulang pergi", "mudik", "umroh", "pantau harga", "kabari kalau harga turun", "search flights", "cheapest flight", "flights from X to Y". Also a travel planner for trips from Indonesia (itinerary, budget Rupiah, visa WNI, packing): "rencanain trip", "bikin itinerary", "liburan ke X", "budget ke X", "perlu visa?", "plan a trip".
+description: Cari tiket pesawat dari/ke Indonesia lewat Google Flights (harga Rupiah, maskapai lokal, trik transit hemat). Use when the user asks to search flights, airfare, or schedules, especially from Indonesia or in Bahasa Indonesia. Triggers include "cari tiket pesawat", "tiket murah", "harga tiket", "penerbangan dari X ke Y", "tiket PP", "sekali jalan", "pulang pergi", "mudik", "umroh", "pantau harga", "kabari kalau harga turun", "search flights", "cheapest flight", "flights from X to Y". Also a personal travel agent for trips from Indonesia (itinerary, hotel, rute harian, budget Rupiah, visa WNI, packing, pengingat booking): "rencanain trip", "bikin itinerary", "liburan ke X", "cari hotel di X", "rute efisien", "budget ke X", "perlu visa?", "plan a trip".
 allowed-tools: Bash(agent-browser:*)
 ---
 
-# Google Flights — Edisi Indonesia
+# Agen Travel Indonesia (Google Flights + planner)
 
-Search Google Flights via browser automation, tuned for travellers departing Indonesia: prices in Rupiah, Indonesian city names, local airlines, and LCC split-ticket savings.
+Search Google Flights via browser automation, tuned for travellers departing Indonesia: prices in Rupiah, Indonesian city names, local airlines, and LCC split-ticket savings. Section 8 turns it into a full travel planner (hotels, daily routes, budget, visa).
 
 Built on [skillhq/flight-search](https://github.com/skillhq/flight-search) (MIT). Interactive fallback, autocomplete and calendar recipes live in [references/interaction-patterns.md](references/interaction-patterns.md) and still apply.
 
 ## When NOT to Use
 
-- Completing a purchase: find flights and booking links only. Never enter passenger, payment, or login data.
-- Hotels, trains (KAI), ferries, buses: out of scope.
+- Completing a purchase: find flights, hotels and booking links only. Never enter passenger, payment, or login data.
+- Booking trains (KAI, China rail), ferries, buses: give schedules/estimates and where to book; no automated search for them.
 
 ## Browser Tool
 
@@ -26,8 +26,8 @@ Commands below use [agent-browser](https://github.com/vercel-labs/agent-browser)
 | PP, pulang pergi | round trip (`+returning+DATE`) |
 | sekali jalan, one way | `+one+way` |
 | tgl 19–27 Des, 19 s/d 27 Desember | depart 19 Dec, return 27 Dec → `YYYY-MM-DD` |
-| 2 dewasa 1 anak | `+2+adults+1+child` |
-| bayi | infant → interactive fallback (seat vs lap) |
+| 2 dewasa 1 anak | `+2+adults+1+child` (anak = 2–11 tahun; ≥12 = dewasa) |
+| bayi | infant (< 2 tahun) → interactive fallback (seat vs lap) |
 | bisnis / ekonomi | cabin class |
 | langsung, tanpa transit | nonstop only: filter results, don't change the URL |
 
@@ -140,7 +140,7 @@ Use when the user has no fixed dates ("tanggal bebas", "fleksibel", "kapan yang 
    Google sells only ~330 days ahead; later dates show "Requested flight date is too far in the future".
    Shift the anchor ±7 days and repeat to cover more weeks. Don't use the "Price graph": its bars are unlabelled SVG and synthetic hovers/clicks close the dialog.
 3. Pick the 3–5 cheapest cells and **verify each with a real search**. Grid prices can be stale: tested Jakarta→KMG, the grid said 20→29 Jan Rp 4.352.322, the real search's cheapest was Rp 6.087.500.
-4. Report the verified pairs, cheapest first, and skip ones with silly layovers (>12h or overnight) unless the saving is big; mention them separately. Note holidays nearby (Imlek, Nataru, Lebaran) and which months you didn't check.
+4. Report the verified pairs, cheapest first, and skip ones with silly layovers (total trip > ~16h or an overnight layover) unless the saving is big; mention them separately. Note holidays nearby (Imlek, Nataru, Lebaran) and which months you didn't check.
 
 ## 4. Split-Ticket Check (hemat lewat hub)
 
@@ -191,6 +191,8 @@ Rules:
 ```
 
   Translate the level: low → **murah**, typical → **wajar**, high → **mahal**. Advice: murah → "harga bagus, layak pesan sekarang"; wajar → mention the 60-day low so the user can decide; mahal → suggest the Date grid / ±2–3 days, offer a daily watch (section 7), or Google's "Track prices" (the user turns it on in their own Google account). Never promise that prices will drop: history is not a forecast.
+- Round trip: the list shows the outbound leg only. Before recommending one, open it (section 6) to see the return leg and booking-page price; flag returns before 06.00 or overnight.
+- Several passengers: prices are the total; add per person (`Rp 9.800.000 total · ±Rp 4,9 jt/orang`).
 - After the list, one short paragraph: best pick (cheapest vs. best time vs. full-service), plus the reminder that Google prices usually exclude checked baggage on LCCs (AirAsia, Citilink, Lion group, Super Air Jet): "cek bagasi di halaman booking".
 - Peak periods (Lebaran/mudik, Nataru 20 Des–5 Jan, libur sekolah Jun–Jul, long weekends): mention that the "Date grid" view or ±2–3 days often saves a lot, and offer to check.
 - End with: "Mau link booking untuk salah satunya? Sebutkan nomornya."
@@ -251,11 +253,15 @@ Pantau harga tiket: {ORIG}→{DEST}, {DEPART}[ s/d {RETURN}], {PAX}, {CABIN}.
    Selain itu: diam, jangan kirim apa pun.
 ```
 
+**Flexible dates** ("pantau September–Oktober"): instead of step 2, read the Date grid for anchors covering the range (one per week, skip "too far in the future" ones), verify the 3 cheapest cells with real searches (only trips ≤ ~16h), and store `"pair":"DEPART/RETURN"` in each line. File name uses the range: `<ORIG>-<DEST>-<YYYY>-<MM>-<MM>.jsonl`. Stop on the first departure date of the range.
+
+**Notify** with the PushNotification tool when available (and as the run's final message); otherwise the final message only.
+
 After creating it, tell the user: the schedule, where the state file lives, that runs need the app/computer to be on (a missed run happens at the next launch), and how to stop it.
 
 ## 8. Travel Planner
 
-When the user asks to plan a trip (itinerary, budget, visa, packing, "rencanain", "liburan ke X"), follow [references/travel-planning.md](references/travel-planning.md). Flights inside the plan use sections 2–7 of this file: Date grid for flexible dates, booking-page price + bagasi for the chosen flight, and offer a price watch.
+When the user asks to plan a trip (itinerary, hotel, rute, budget, visa, packing, "rencanain", "liburan ke X"), follow [references/travel-planning.md](references/travel-planning.md). Flights inside the plan use sections 2–7 of this file: Date grid for flexible dates, booking-page price + bagasi for the chosen flight, and offer a price watch.
 
 ## Fallback: Interactive Form
 
