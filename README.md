@@ -1,6 +1,6 @@
 # ✈️ flight-search-id
 
-Agen travel pribadi untuk orang Indonesia: cari tiket pesawat via Google Flights (harga Rupiah, maskapai lokal, zona WIB/WITA/WIT, tiket terpisah lewat hub), lalu susun itinerary, hotel, rute, budget, dan visa. Bagian tiketnya: harga Rupiah, nama kota lokal, maskapai Indonesia, zona WIB/WITA/WIT, dan cek tiket terpisah lewat hub (KUL/SIN) yang sering lebih murah dari kota kecil.
+Agen travel pribadi untuk orang Indonesia: cari tiket pesawat via Google Flights (harga Rupiah, maskapai lokal, zona WIB/WITA/WIT, tiket terpisah lewat hub KUL/SIN yang sering lebih murah dari kota kecil), lalu susun itinerary, hotel, rute harian, budget, dan visa.
 
 Fork dari [skillhq/flight-search](https://github.com/skillhq/flight-search) (MIT). Alur travel planner terinspirasi dari [infometa/travel-planning](https://www.skillsdirectory.com/skills/infometa-travel-planning).
 
