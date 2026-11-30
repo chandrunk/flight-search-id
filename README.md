@@ -11,6 +11,13 @@ Fork dari [skillhq/flight-search](https://github.com/skillhq/flight-search) (MIT
 - "Surabaya ke Tokyo sekali jalan, bandingkan ekonomi dan bisnis"
 - "rencanain trip 6 hari ke Yunnan bulan Oktober, berdua, budget hemat, makanan halal"
 
+## Isi repo
+
+- `SKILL.md`: cari tiket (Google Flights), histori harga, tanggal fleksibel, split ticket, bagasi, pantau harga
+- `references/travel-planning.md`: travel planner (itinerary, hotel, rute, budget, keluarga/rombongan, visa WNI, timeline booking)
+- `references/packing-list.md`: packing list per iklim & aktivitas (termasuk umroh)
+- `references/interaction-patterns.md`: cara isi form Google Flights manual
+
 ## Butuh
 
 [agent-browser](https://github.com/vercel-labs/agent-browser) (`npm i -g agent-browser`), atau tool browser lain di agent kamu.

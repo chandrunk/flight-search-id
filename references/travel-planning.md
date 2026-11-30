@@ -2,26 +2,56 @@
 
 Act like a personal travel agent for someone travelling from Indonesia: itinerary, hotel shortlist, route per day, budget in Rupiah, visa for WNI (paspor Indonesia), packing, booking timeline and reminders. Flights use the main skill (sections 2–7); this file covers everything around them.
 
-Inspired by [infometa/travel-planning](https://www.skillsdirectory.com/skills/infometa-travel-planning) (workflow ideas only; text rewritten).
+Inspired by [infometa/travel-planning](https://www.skillsdirectory.com/skills/infometa-travel-planning) (all 6 files covered: lifecycle, memory, budget, keluarga/rombongan, multi-city, booking timing, packing; text rewritten for Indonesian travellers). Packing templates live in [packing-list.md](packing-list.md).
 
 Reply in Bahasa Indonesia unless the user writes in English. Never book, pay, or log in: give info and links, the user books.
 
-## 1. Memory (`~/travel-planning/`)
+## 1. Memory & siklus trip (`~/travel-planning/`)
 
-Read `~/travel-planning/profil.md` first if it exists. Create files only when there is something to save; don't run an onboarding interview.
+Read `~/travel-planning/profil.md` first if it exists. Create files only when there is something to save; don't run an onboarding interview. If the user asks where things are kept, say it plainly: "semua tersimpan sebagai file markdown di ~/travel-planning/".
 
 ```
 ~/travel-planning/
-├── profil.md              # gaya travel, preferensi, info dokumen (hanya kalau user mau)
-└── trips/{tujuan-yyyy-mm}/
-    ├── itinerary.md
-    ├── budget.md
-    └── booking.md         # kode booking, jam, alamat, kebijakan refund
+├── profil.md                  # gaya travel, preferensi, pola, dokumen (hanya kalau user mau)
+├── wishlist/{tujuan}.md       # impian: kenapa, kapan terbaik, berapa lama, budget kasar, catatan visa
+├── trips/{tujuan-yyyy-mm}/    # trip yang tanggalnya sudah jelas
+│   ├── itinerary.md           # per hari + hotel + rute + rencana cadangan
+│   ├── budget.md              # rencana vs realisasi
+│   ├── booking.md             # semua konfirmasi (lihat checklist di bawah)
+│   ├── packing.md
+│   └── peserta.md             # hanya untuk keluarga/rombongan (section 5)
+└── selesai/{tujuan-yyyy-mm}/  # trip yang sudah lewat, + catatan pelajaran
 ```
 
-`profil.md` holds what you learn naturally: siapa yang biasa ikut, gaya (santai/padat/petualang), budget hotel per malam, makanan (halal? vegetarian?), kota asal, maskapai favorit. Passport expiry only if the user shares it and agrees to store it; never store passport numbers or document scans.
+Trip lifecycle:
+- **Mimpi** ("pengen ke Jepang suatu hari"): add `wishlist/{tujuan}.md` with musim terbaik, lama ideal, budget kasar per orang, visa. No dates needed.
+- **Rencana** (dates agreed): create `trips/{tujuan-yyyy-mm}/`, move the wishlist notes in.
+- **Booking**: each time the user shares a booking, add it to `booking.md` and update `budget.md`.
+- **Jalan**: the user can report spending ("tadi makan 85 yuan"); log it in the "Realisasi" part of `budget.md`, converted to Rupiah.
+- **Pulang**: move the folder to `selesai/`, ask 2 questions (apa yang paling berkesan, apa yang mau beda next time), write the answers there, and update `profil.md` patterns (pengeluaran harian riil, kebiasaan packing, jam terbang favorit).
 
-When a trip is finished, add 2–3 lines to `profil.md` (what worked, actual daily spend) so the next plan starts smarter.
+`profil.md` template:
+
+```markdown
+# Profil travel
+Terakhir diperbarui: YYYY-MM-DD
+Status: belajar | lengkap | jangan-tanya   (jangan-tanya = user tidak mau ditanya preferensi lagi)
+
+## Gaya
+<!-- santai/padat/petualang, solo/pasangan/keluarga, hemat/menengah/nyaman -->
+## Preferensi
+<!-- tipe penginapan, makanan (halal?), aktivitas, kota asal & bandara, maskapai favorit -->
+## Dokumen (hanya kalau user setuju)
+<!-- masa berlaku paspor, nomor member maskapai, asuransi langganan -->
+## Pola
+<!-- muncul dari trip: rata-rata pengeluaran/hari per kawasan, selalu bawa koper besar, suka penerbangan pagi -->
+## Wishlist & trip mendatang
+<!-- ringkasan 1 baris per item -->
+```
+
+Learn preferences from what the user says while planning; don't quiz them. Passport expiry only if they share it and agree to store it; never store passport numbers, payment data, or document scans.
+
+`booking.md` checklist per item: kode booking, tanggal & jam (zona lokal), alamat + nama Mandarin/lokal, nomor kontak, kebijakan batal/refund + batas waktunya, dibayar pakai apa. Remind the user to screenshot or save confirmations offline (email may not open abroad, esp. China).
 
 ## 2. Ask once, then draft
 
@@ -33,13 +63,17 @@ Missing info → ask max 4 short questions in one message, and give a first draf
 
 ## 3. Itinerary rules
 
-- Max 3 planned activities a day; mark **wajib** vs **opsional**.
-- Min 2 nights per city; 1 night only for a transit stop. Don't zigzag: cities in a line or a loop.
+- Max 3 planned activities a day; mark **wajib** vs **opsional**; keep 2–3 hours a day unplanned for wandering, rest, or delays.
+- Each day with outdoor plans gets a **rencana cadangan** (hujan, kabut di gunung, capek): an indoor alternative nearby.
+- Nights per city: trip ±1 minggu → min 2 malam; ±2 minggu → min 3; 3 minggu+ → 3–4. One night only for a transit stop. Max ±3 kota per minggu.
+- Don't zigzag: cities in a line or a loop (draw it; it should not cross itself).
 - Red-eye or arrival after 22.00 → day 1 is light. Departure before 06.00 → last night is spent at/near the airport; say so.
 - Travel day between cities counts as half a day. Long-haul (Eropa, AS) → first day light for jet lag.
 - One slow day per 3 cities (or per ~5 days).
 - Open-jaw (fly into A, out of B): search both as one-ways with the main skill and compare with PP + ground transport.
-- Buffers: international connection 4h (separate tickets: 4h+, see split-ticket warnings), domestic 2h, flight → train 3h.
+- Buffers: international connection 4h (separate tickets: 4h+, see split-ticket warnings), domestic 2h, flight → train 3h, train → train same station 30–45 min, different stations 1,5h.
+- Multi-city connections: list each city-to-city leg with mode, duration, cost, booked ✓/✗, and a risk note (rendah: kereta sering, tanpa check-in; sedang: pesawat, perlu 2 jam di bandara; tinggi: tiket terpisah / jadwal jarang).
+- Luggage across cities: train-only trips can take a big suitcase; mixed flights with LCC → pack to the cabin/bag allowance of the strictest leg. Day bag on moving days: paspor, charger, obat, 1 set baju, camilan (assume checked bags may be 24 hours late).
 - Prayer-friendly when the user asks for halal: mention nearby masjid/musala, halal food areas, and Jumat timing on Fridays.
 
 Format per day (chat/WhatsApp friendly, no tables):
@@ -109,7 +143,18 @@ For more than ~6 places, compute instead of eyeballing: a few lines of Python wi
 
 Point out what you saved: "rute ini menghindari bolak-balik, ±2 jam lebih hemat dibanding urutan awal" only when you actually compared.
 
-## 5. Budget (Rupiah)
+## 5. Keluarga & rombongan
+
+When kids, parents, or a group (≥ 4) come along:
+- `peserta.md`: per person name/initial, umur (anak/bayi affects tickets), makanan & alergi, obat/kondisi kesehatan, kebutuhan khusus (kursi roda, takut ketinggian), preferensi kursi. Only what the user shares.
+- Pace: anak kecil & lansia → max 2 aktivitas/hari, jeda siang, hotel dekat transport; mark kid-friendly ✓/✗ on each activity.
+- Stay: family room / connecting room (request at booking, confirm H-3); apartemen/hotel dengan dapur for 5+ days (makan bisa hemat ±30%).
+- Documents: anak perlu paspor sendiri; anak yang pergi tanpa salah satu orang tua → some countries ask for a consent letter (surat izin orang tua, kadang perlu legalisir): check per destination.
+- Group bookings: book flights in smaller PNRs or per family (one delay or name change doesn't block everyone); 10+ orang → ask attractions for group rates; compare 2 mobil vs 1 van.
+- Split roles (optional, the user decides): navigator, bendahara, pencari makan, PIC dokumen. Shared packing list so items aren't doubled (adapter, obat P3K, power bank besar).
+- Budget per person (who pays what share, anak often 50–75% for attractions).
+
+## 6. Budget (Rupiah)
 
 Estimate per person, show the total, note what's verified vs estimated:
 
@@ -125,9 +170,45 @@ Estimate per person, show the total, note what's verified vs estimated:
 *Total: ±Rp 14 jt*
 ```
 
-Flights: always real prices from the main skill, marked ✓ with date. Everything else is an estimate, rounded, with `±`. Use current exchange rates if you can look them up; otherwise say the rate you assumed. Hemat tips worth mentioning: tanggal fleksibel (Date grid), split ticket via KUL/SIN, hotel dengan dapur untuk keluarga, kereta malam = hemat 1 malam hotel, city pass kalau ≥3 atraksi.
+Flights: always real prices from the main skill, marked ✓ with date. Everything else is an estimate, rounded, with `±`. Use current exchange rates if you can look them up; otherwise say the rate you assumed.
 
-## 6. Dokumen & visa (paspor Indonesia)
+`budget.md` (tables are fine in files, not in chat):
+
+```markdown
+## Budget — {Trip}
+Kurs dipakai: 1 CNY = Rp 2.250 (YYYY-MM-DD)
+
+### Per orang (rombongan)
+| Peserta | Porsi | Catatan |
+
+### Rencana
+| Kategori | Estimasi | Penghematan yang dipakai |
+| Tiket pesawat | Rp … ✓ | tanggal fleksibel |
+| Hotel | … | free cancel, dekat stasiun |
+| Transport | … | kereta malam |
+| Makan | … | ±Rp …/hari/orang |
+| Atraksi | … | city pass |
+| Visa, asuransi, eSIM | … | |
+| **Total** | **…** | **hemat ±…** |
+
+### Realisasi (diisi saat/sesudah trip)
+| Tanggal | Kategori | Mata uang asli | Rupiah | Catatan |
+```
+
+Multi-currency trips: one line per currency with the rate used and cash withdrawn.
+
+Hemat tips, mention only the ones that fit:
+- Tanggal fleksibel (Date grid, ±3 hari bisa hemat 20–40%), split ticket via KUL/SIN, bandara alternatif.
+- Low season/shoulder season (±30–40% lebih murah): Asia Timur Mar–Apr & Okt–Nov (hindari Imlek & Golden Week), Eropa Apr–Mei & Sep–Okt, Australia Mar–Mei.
+- Hotel: bandingkan OTA vs booking langsung (sering ada sarapan/upgrade), harga member (gratis daftar), prepaid lebih murah tapi tidak bisa refund, menginap 5–7 malam kadang ada diskon malam ke-N.
+- Kereta malam = hemat 1 malam hotel; city pass kalau ≥3 atraksi; hotel dengan dapur untuk keluarga.
+- Sewa mobil: hindari ambil di bandara (lebih mahal), kembalikan di lokasi yang sama (one-way fee mahal), cek asuransi dari kartu kredit. WNI perlu SIM Internasional (dari Korlantas Polri) untuk sewa mobil di kebanyakan negara.
+- Uang: tukar hanya sebagian (±20%) sebelum berangkat, sisanya tarik ATM/pakai kartu multi-currency; hindari money changer bandara.
+- Don't sell myths as facts ("beli tiket hari Selasa lebih murah"): say it's not reliable.
+
+Insurance: buy soon after the first big payment (some policies only cover cancellation/pre-existing conditions if bought within ~14 days of booking; check the policy). Cost roughly 4–6% of trip cost; adventure activities (trekking > 3.000 m, diving, ski) may need an add-on.
+
+## 7. Dokumen & visa (paspor Indonesia)
 
 Rules change often: state what you know, mark it "cek ulang di situs kedutaan/imigrasi", and search the web when the trip depends on it.
 
@@ -142,7 +223,7 @@ Rules change often: state what you know, mark it "cek ulang di situs kedutaan/im
 
 Visa lead time: no visa / e-visa 1–2 minggu; visa biasa 1–1,5 bulan; Schengen, AS, China 2–3 bulan.
 
-## 7. Timeline booking (from today to departure date)
+## 8. Timeline booking (from today to departure date)
 
 Remind proactively when a trip has dates:
 - **H-90**: visa yang rumit (Schengen, AS, China), cek paspor, tiket internasional mulai dipantau (pantau harga, section 7 main skill).
@@ -158,7 +239,7 @@ Like a travel agent, offer to turn the timeline into reminders: one-time schedul
 
 Check facts that move before stating them, using web search when available: cuaca/iklim bulan itu, kurs Rupiah, aturan visa terbaru, libur nasional di negara tujuan, jam buka/tutup atraksi besar.
 
-## 8. Uang, internet, praktis
+## 9. Uang, internet, praktis
 
 - Bayar: QRIS antarnegara bisa dipakai di beberapa negara (Thailand, Malaysia, Singapura; cek negara lain); China pakai Alipay/WeChat Pay dengan kartu Visa/Mastercard; selain itu kartu debit/kredit multi-currency (Wise, Jenius, dsb.) + tunai secukupnya. Tukar di money changer kota, jangan di bandara.
 - Internet: eSIM sebelum berangkat. China memblokir Google, WhatsApp, Instagram → eSIM roaming atau VPN.
@@ -166,17 +247,23 @@ Check facts that move before stating them, using web search when available: cuac
 - Bea cukai pulang: barang pribadi bawaan bebas bea s.d. USD 500/orang; lebih dari itu kena bea masuk (declare di e-CD).
 - Darurat: simpan nomor KBRI/KJRI di negara tujuan; lapor diri lewat aplikasi Safe Travel (Kemlu).
 
-## 9. Packing (`packing.md` when asked)
+## 10. Packing (`packing.md` when asked)
 
-Start from the climate and activity of each city, not a generic list:
-- Dokumen (kabin): paspor, visa, e-tiket, bukti hotel, asuransi, fotokopi/scan paspor terpisah
-- Elektronik: charger, power bank (kabin, ≤100 Wh), adapter colokan
-- Obat pribadi (1,5× kebutuhan) + resep; obat masuk angin, diare, alergi
-- Baju sesuai cuaca: Asia Timur musim dingin = thermal + jaket tebal; dataran tinggi (Yunnan, Nepal) = berlapis + obat ketinggian
-- Ibadah: sajadah lipat, mukena travel, aplikasi arah kiblat/jadwal salat (kalau relevan)
-- Bagasi LCC: cek batas kabin (AirAsia 7 kg, Scoot 10 kg) sebelum packing
+Build the list from [packing-list.md](packing-list.md): base list + the climate block of each city + activity blocks + the bag limit of the strictest flight. Trim items that don't apply; save it as `trips/{trip}/packing.md` with checkboxes. Remind about the "H-1 cek terakhir" block the day before departure if reminders are on.
 
-## 10. Output
+## Jebakan umum (warn when you see them)
+
+- Jadwal terlalu padat → capek di hari ke-3; max 3 aktivitas/hari.
+- Pindah kota tiap malam, atau 4+ kota dalam seminggu.
+- Lupa hari perjalanan: kereta 3 jam tetap "makan" setengah hari.
+- Beli tiket sebelum cek visa (beberapa visa butuh 2–3 bulan) atau paspor < 6 bulan.
+- Kode booking tidak disimpan → buat `booking.md` saat itu juga.
+- Hari pertama penuh padahal mendarat dini hari / habis long-haul.
+- Seluruh rombongan dalam satu booking → satu masalah, semua kena.
+- Packing seragam untuk kota beda iklim (Kunming ≠ Lijiang di Oktober).
+- Tidak mencatat setelah pulang → pengeluaran riil dan pelajaran hilang.
+
+## 11. Output
 
 Plan replies in this order, skipping empty parts:
 1. Ringkasan 1–2 kalimat (tujuan, tanggal, siapa, gaya)
