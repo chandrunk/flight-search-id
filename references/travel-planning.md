@@ -40,7 +40,7 @@ Status: belajar | lengkap | jangan-tanya   (jangan-tanya = user tidak mau ditany
 ## Gaya
 <!-- santai/padat/petualang, solo/pasangan/keluarga, hemat/menengah/nyaman -->
 ## Preferensi
-<!-- tipe penginapan, makanan (halal?), aktivitas, kota asal & bandara, maskapai favorit -->
+<!-- tipe penginapan (hotel vs Airbnb, mis. "Airbnb kalau rombongan"), makanan (halal?), aktivitas, kota asal & bandara, maskapai favorit -->
 ## Dokumen (hanya kalau user setuju)
 <!-- masa berlaku paspor, nomor member maskapai, asuransi langganan -->
 ## Pola
@@ -90,8 +90,34 @@ Format per day (chat/WhatsApp friendly, no tables):
 ### Transport lokal (mention per city)
 
 - Ride-hailing: Grab (Asia Tenggara), Didi (China, ada menu Inggris di Alipay), Uber/Bolt (Eropa, AS, Timur Tengah), Gojek/Grab di Indonesia.
-- Kereta: China pesan lewat Trip.com (paspor), Jepang cek apakah JR Pass/regional pass lebih murah dari tiket satuan, Eropa pesan awal untuk harga promo. KAI untuk domestik (dibuka H-45).
+- Kereta: China lihat "Kereta China" di bawah. Jepang cek apakah JR Pass/regional pass lebih murah dari tiket satuan, Eropa pesan awal untuk harga promo. KAI untuk domestik (dibuka H-45).
 - Kartu transport: EZ-Link/SimplyGo (SG pakai kartu contactless), Suica/PASMO (Jepang, bisa di iPhone), T-money (Korea), Octopus (HK).
+
+### Kereta China (cek jadwal & sisa kursi, read-only)
+
+Inspired by the 12306-train-assistant skill (infometa/tripstar-agent), but browser-only: never log in to 12306, never book, never touch payment. The user books themselves.
+
+1. Station names in Chinese and which station: big cities have several (昆明 vs 昆明南, 北京 vs 北京南 vs 北京西); high-speed trains often use the 南/西 one. Give both the Chinese name and pinyin.
+2. Check trains in the browser, in this order:
+   - Trip.com trains (English/Indonesian UI, prices shown in IDR or CNY): `https://id.trip.com/trains/china/` → fill from/to/date in the form, read the result list: train number, departure–arrival time, duration, seat classes with price and "tersedia/habis".
+   - 12306 English site as cross-check: `https://www.12306.cn/en/index.html` (query only; shows availability per class). It may block automated traffic; if so, skip it and say so.
+3. For each leg report: kereta (G/D = kereta cepat, C = antarkota, K/Z/T = kereta biasa/malam), jam, durasi, kelas (二等座 second class, 一等座 first, 商务座 business; 硬卧/软卧 sleeper on night trains), harga in Rupiah (CNY × kurs), sisa kursi.
+4. No direct train: look for a transfer via a hub city (中转), leaving ≥ 30–45 min at the same station, 1,5 h if the station changes.
+
+Advice to include:
+- Pemesanan: Trip.com (bahasa Inggris, bayar kartu, ada biaya layanan kecil) or the 12306 app with a passport account (registration can need face/passport verification). Sales open about 15 days before departure (check); Trip.com takes "pre-booking" earlier and buys when sales open, not guaranteed.
+- Ramai: Imlek (Chunyun), 1–5 Mei, Golden Week 1–7 Okt → book the day sales open; "候补 (waitlist)" exists on 12306 for sold-out trains.
+- Di stasiun: datang 45–60 menit lebih awal, bawa paspor asli (tiket elektronik terikat paspor; paspor asing sering lewat jalur manual), ada pemeriksaan keamanan seperti bandara.
+- Night train (卧铺) = hemat 1 malam hotel; seat 下铺 (bawah) more comfortable but pricier.
+
+```
+🚄 Kunming → Dali · Kam 14 Okt
+1. D8xxx · 08.10 昆明 → 10.20 大理 · 2j 10m
+   二等座 ±Rp 330.000 · tersedia
+2. D8xxx · 09.05 昆明南 → 11.10 大理 · 2j 5m
+   二等座 ±Rp 330.000 · sisa sedikit
+Pesan: Trip.com atau app 12306 (paspor). Penjualan dibuka ±15 hari sebelumnya.
+```
 
 ## 4. Hotel & rute harian
 
@@ -123,6 +149,33 @@ For more than ~6 places, compute instead of eyeballing: a few lines of Python wi
    Free cancel s/d 12 Okt · sarapan ✓ · 5 menit jalan ke gerbang selatan
 2. Hotel B — ⭐ 8,7 · Rp 380.000/malam · tanpa sarapan
 3. Hotel C — ⭐ 9,4 · Rp 1.150.000/malam · view Danau Erhai
+```
+
+### 4b-2. Airbnb (rumah/apartemen)
+
+Offer Airbnb alongside hotels when the user asks, for groups (≥ 4 orang), families, or stays ≥ 4 nights; check `profil.md` (the user may prefer Airbnb for group trips). Browser only: open airbnb.com like Google Flights; no CLI or package to install. Not yet field-tested.
+
+- **Not in China:** Airbnb stopped domestic listings in mainland China (2022). There, use Trip.com apartments/homestays ("民宿") or Tujia; Hong Kong/Macau/Taiwan still have Airbnb.
+- URL (fill what's known; `currency=IDR` for Rupiah):
+  `https://www.airbnb.com/s/{area}--{city}/homes?checkin={YYYY-MM-DD}&checkout={YYYY-MM-DD}&adults={N}&children={N}&infants={N}&min_bedrooms={N}&currency=IDR&room_types%5B%5D=Entire%20home%2Fapt`
+  Add `&price_max={per night}` for a budget cap. Dates are required for real prices.
+- Bedrooms for a group: ±2 orang per kamar tidur; also check beds (not sofa bed for adults) and bathrooms (≥ 1 per 4 orang).
+- Read each listing card: name/type, rating + review count, "Guest favorite"/Superhost, price and whether it says **per malam or total** (Airbnb can show either). Open the top picks and read the price breakdown: nightly × nights, cleaning fee, Airbnb service fee, taxes → report the **total** and **per orang per malam**.
+- Filter: rating ≥ 4,8 with ≥ 20 reviews (or ≥ 4,6 with many reviews), whole place, matches the route area (section 4a), free/flexible cancellation if the trip may change.
+- From the listing page note: self check-in or meet host, check-in/out times, house rules (pesta, tamu, hewan), dapur, mesin cuci, parkir, AC/pemanas, lift (barang & lansia), lantai berapa.
+- Compare honestly with hotels: Airbnb wins for 4+ people, kitchen, long stays; hotels win for 1–2 nights, late arrivals (02.00 like Scoot to KMG!), daily cleaning, and flexible check-in.
+
+Safety (always mention once): pay and chat only inside Airbnb; never transfer to a host's bank/WhatsApp; a listing that asks to move off-platform is a scam sign. New listings with 0 reviews = higher risk.
+
+```
+🏠 Airbnb · Kyoto (Gion) · 10–14 Mar (4 malam) · 6 orang
+
+1. Townhouse 3 kamar, 2 kamar mandi — ⭐ 4,93 (156) · Guest favorite
+   Total Rp 18.400.000 (sudah termasuk cleaning & service fee) · ±Rp 767.000/orang/malam
+   Self check-in · dapur · mesin cuci · 6 menit jalan ke stasiun Gion-Shijo
+   🔗 airbnb.com/rooms/…
+2. …
+Pembanding hotel: 3 kamar twin di Hotel X ±Rp 21 jt total.
 ```
 
 ### 4c. Rute per hari
@@ -268,7 +321,7 @@ Build the list from [packing-list.md](packing-list.md): base list + the climate 
 Plan replies in this order, skipping empty parts:
 1. Ringkasan 1–2 kalimat (tujuan, tanggal, siapa, gaya)
 2. ✈️ Penerbangan (from the main skill, with booking-page price + bagasi)
-3. 🏨 Hotel per kota (shortlist, section 4b)
+3. 🏨 Hotel / Airbnb per kota (shortlist, section 4b, 4b-2)
 4. 🗺️ Itinerary + rute per hari (section 4c)
 5. 💰 Budget
 6. 📄 Dokumen & visa

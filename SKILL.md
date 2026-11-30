@@ -1,6 +1,6 @@
 ---
 name: google-flights-id
-description: Cari tiket pesawat dari/ke Indonesia lewat Google Flights (harga Rupiah, maskapai lokal, trik transit hemat). Use when the user asks to search flights, airfare, or schedules, especially from Indonesia or in Bahasa Indonesia. Triggers include "cari tiket pesawat", "tiket murah", "harga tiket", "penerbangan dari X ke Y", "tiket PP", "sekali jalan", "pulang pergi", "mudik", "umroh", "pantau harga", "kabari kalau harga turun", "search flights", "cheapest flight", "flights from X to Y". Also a personal travel agent for trips from Indonesia (itinerary, hotel, rute harian, budget Rupiah, visa WNI, packing, pengingat booking): "rencanain trip", "bikin itinerary", "liburan ke X", "cari hotel di X", "rute efisien", "budget ke X", "perlu visa?", "plan a trip".
+description: Cari tiket pesawat dari/ke Indonesia lewat Google Flights (harga Rupiah, maskapai lokal, trik transit hemat). Use when the user asks to search flights, airfare, or schedules, especially from Indonesia or in Bahasa Indonesia. Triggers include "cari tiket pesawat", "tiket murah", "harga tiket", "penerbangan dari X ke Y", "tiket PP", "sekali jalan", "pulang pergi", "mudik", "umroh", "pantau harga", "kabari kalau harga turun", "search flights", "cheapest flight", "flights from X to Y". Also a personal travel agent for trips from Indonesia (itinerary, hotel & Airbnb, kereta China, rute harian, budget Rupiah, visa WNI, packing, pengingat booking): "rencanain trip", "bikin itinerary", "liburan ke X", "cari hotel di X", "cari airbnb", "kereta di China", "rute efisien", "budget ke X", "perlu visa?", "plan a trip".
 allowed-tools: Bash(agent-browser:*)
 ---
 
@@ -13,7 +13,7 @@ Built on [skillhq/flight-search](https://github.com/skillhq/flight-search) (MIT)
 ## When NOT to Use
 
 - Completing a purchase: find flights, hotels and booking links only. Never enter passenger, payment, or login data.
-- Booking trains (KAI, China rail), ferries, buses: give schedules/estimates and where to book; no automated search for them.
+- Booking anything (trains, hotels, Airbnb): never. China trains can be checked read-only (planner); KAI, ferries, buses: give schedules/estimates and where to book.
 
 ## Browser Tool
 
@@ -261,7 +261,7 @@ After creating it, tell the user: the schedule, where the state file lives, that
 
 ## 8. Travel Planner
 
-When the user asks to plan a trip (itinerary, hotel, rute, budget, visa, packing, "rencanain", "liburan ke X"), follow [references/travel-planning.md](references/travel-planning.md). Flights inside the plan use sections 2–7 of this file: Date grid for flexible dates, booking-page price + bagasi for the chosen flight, and offer a price watch.
+When the user asks to plan a trip (itinerary, hotel, Airbnb, kereta China, rute, budget, visa, packing, "rencanain", "liburan ke X"), follow [references/travel-planning.md](references/travel-planning.md). Flights inside the plan use sections 2–7 of this file: Date grid for flexible dates, booking-page price + bagasi for the chosen flight, and offer a price watch.
 
 ## Fallback: Interactive Form
 
